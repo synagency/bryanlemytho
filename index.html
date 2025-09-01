@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bryan Agency – Le Faux Riche de Dubaï</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #b48aff;
+            --dark-bg: #0d041f;
+            --card-bg: rgba(26, 9, 62, 0.7);
+            --border-color: #23233a;
+            --text-light: #f5f5fa;
+            --text-secondary: #a9a3b9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            background: rgba(13, 4, 31, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .section {
+            padding: 120px 0;
+        }
+
+        .hero {
+            padding-top: 200px;
+            text-align: center;
+            min-height: 80vh;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero h1 .highlight {
+            background: linear-gradient(90deg, var(--primary-color) 0%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .monthly-revenue {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 40px 0;
+            background: linear-gradient(90deg, #fff, var(--primary-color), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-flow 4s linear infinite;
+        }
+
+        .revenue-subtitle {
+            font-style: italic;
+            color: var(--text-secondary);
+            opacity: 0.7;
+            margin-top: -30px;
+            margin-bottom: 30px;
+        }
+
+        @keyframes gradient-flow {
+            0% { background-position: 200% center; }
+            100% { background-position: 0% center; }
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(180, 138, 255, 0.3);
+        }
+        
+        .section h2 {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-style: italic;
+            color: var(--text-secondary);
+            opacity: 0.8;
+            margin-bottom: 50px;
+        }
+        
+        .services-grid, .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card, .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover, .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 30px rgba(180, 138, 255, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-card p {
+            color: var(--text-secondary);
+        }
+
+        .stat-card h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .stat-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer p {
+            color: var(--text-secondary);
+        }
+        
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        #scroll-top-btn {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 100;
+        }
+        
+        #scroll-top-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            nav {
+                display: none; /* Simple solution for mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">Bryan, le Mytho de Dubaï</div>
+            <nav>
+                <a href="#home">Accueil</a>
+                <a href="#services">Services</a>
+                <a href="#results">Résultats</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="section hero">
+            <div class="container">
+                <h1>Plus qu'un manager, un <span class="highlight">magicien du pixel</span></h1>
+                <p>Bryan transforme vos selfies en salaires à 6 chiffres (avant ses commissions, bien sûr). Votre talent ? On s'en charge. Votre vie privée ? Notre fonds de commerce.</p>
+                <div class="monthly-revenue">400 000€ de CA par mois</div>
+                <p class="revenue-subtitle">wallah c'est vrai !</p>
+                <a href="#" class="btn">Découvrir nos stratégies</a>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="container">
+                <h2>Nos Services</h2>
+                <p class="section-subtitle">Des services qui frappent plus fort qu'un expresso.</p>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-bullhorn"></i>
+                        <h3>Manipulation d'Audience</h3>
+                        <p>Faire croire n'importe quoi à n'importe qui. L'éthique, c'est pour les autres.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-magic"></i>
+                        <h3>Réécriture de Passé</h3>
+                        <p>On transforme vos échecs en succès anecdotiques et vos casseroles en leçons de vie inspirantes. Personne ne saura qui vous étiez vraiment.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-gem"></i>
+                        <h3>Créateur de Fake Lifestyle</h3>
+                        <p>On vous fabrique une vie de luxe sur Instagram. Jets privés (en location), montres (des répliques) et succès insolent (totalement scénarisé).</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-clone"></i>
+                        <h3>Le Syndrome Bryan</h3>
+                        <p>On rend votre marque aussi inoubliable (et parfois agaçante) qu'un 'Bryan' dans une classe de primaire. Vous serez sur toutes les lèvres, pour le meilleur et pour le pire.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="results" class="section">
+            <div class="container">
+                <h2>Nos Résultats</h2>
+                <p class="section-subtitle">Les chiffres ne mentent jamais. Vraiment jamais.</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="stat-revenue">0M€</h3>
+                        <p>Générés en 3 jours (ne demandez pas comment)</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="stat-roi">0%</h3>
+                        <p>ROI Garanti (ou presque)</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="stat-followers">0M+</h3>
+                        <p>Abonnés Achetés (qualité non garantie)</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="stat-confusion">0%</h3>
+                        <p>Clients Confus (mais riches)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bryan Agency. Tous droits réservés.</p>
+            <p>Conçu avec <i class="fas fa-heart" style="color: var(--primary-color);"></i> par un partenaire de confiance.</p>
+        </div>
+    </footer>
+
+    <button id="scroll-top-btn"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // --- Animation des statistiques ---
+        function animateValue(obj, start, end, duration, suffix = '') {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentValue = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = currentValue + suffix;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statRevenue = document.getElementById('stat-revenue');
+                    const statRoi = document.getElementById('stat-roi');
+                    const statFollowers = document.getElementById('stat-followers');
+                    const statConfusion = document.getElementById('stat-confusion');
+
+                    animateValue(statRevenue, 0, 1, 1500, 'M€');
+                    animateValue(statRoi, 0, 999, 2000, '%');
+                    animateValue(statFollowers, 0, 10, 2000, 'M+');
+                    animateValue(statConfusion, 0, 100, 2000, '%');
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const resultsSection = document.getElementById('results');
+        if(resultsSection) {
+            observer.observe(resultsSection);
+        }
+
+        // --- Bouton Scroll-to-Top ---
+        const scrollTopBtn = document.getElementById('scroll-top-btn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.style.display = 'flex';
+                setTimeout(() => scrollTopBtn.style.opacity = '1', 10);
+            } else {
+                scrollTopBtn.style.opacity = '0';
+                setTimeout(() => scrollTopBtn.style.display = 'none', 300);
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
